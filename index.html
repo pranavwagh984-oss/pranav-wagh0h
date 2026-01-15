@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title></title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+
+    <style>
+      /* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: #fff7f0;
+  color: #333;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: linear-gradient(135deg, #ff7a18, #ff9f1c);
+  padding: 14px;
+  color: #fff;
+}
+
+.topcard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topleft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+.phone {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.vip {
+  background: #fff;
+  color: #ff7a18;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* ===== NAV GRID ===== */
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 15px;
+}
+
+.nav-item {
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px 8px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+  color: #ff7a18;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(255,122,24,0.25);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-item svg {
+  width: 30px;
+  height: 30px;
+  fill: #ff7a18;
+  margin-bottom: 6px;
+  transition: 0.3s;
+}
+
+.nav-item:hover {
+  transform: translateY(-6px) scale(1.03);
+  background: linear-gradient(135deg, #ff7a18, #ff9f1c);
+  color: #fff;
+}
+
+.nav-item:hover svg {
+  fill: #fff;
+}
+
+/* ===== TABS ===== */
+.tabs {
+  display: flex;
+  margin: 10px 15px;
+  background: #ffe3cc;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 12px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  color: #ff7a18;
+  transition: all 0.3s;
+}
+
+.tab.active {
+  background: linear-gradient(135deg, #ff7a18, #ff9f1c);
+  color: #fff;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  padding: 15px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 8px 20px rgba(255,122,24,0.2);
+  text-align: center;
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent, rgba(255,122,24,0.15));
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.card img {
+  width: 65px;
+  height: 65px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.card h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+  color: #ff7a18;
+}
+
+/* ===== METRICS ===== */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.metric {
+  background: #fff3e6;
+  border-radius: 10px;
+  padding: 6px;
+}
+
+.metric .value {
+  font-weight: bold;
+  font-size: 14px;
+  color: #ff7a18;
+}
+
+.metric .title {
+  font-size: 11px;
+  color: #666;
+}
+
+/* ===== BUTTON ===== */
+button {
+  width: 100%;
+  border: none;
+  background: linear-gradient(135deg, #ff7a18, #ff9f1c);
+  padding: 11px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+button a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(255,122,24,0.5);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 -4px 12px rgba(255,122,24,0.2);
+}
+
+.menubar {
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0;
+}
+
+.menubar a {
+  text-align: center;
+  font-size: 11px;
+  color: #777;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.menubar img {
+  width: 24px;
+  height: 24px;
+  display: block;
+  margin: 0 auto 4px;
+}
+
+.menubar a:hover span {
+  color: #ff7a18;
+  font-weight: bold;
+}
+
+/* ===== SAFE SPACE ===== */
+main {
+  padding-bottom: 75px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .nav-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+    </style>
+    <body>
+
+        <header>
+
+            <div class="topcard">
+
+                <div class="topleft">
+                    <div class="logo"> <img src="img/download (5).jfif" alt="" ></div>
+                    <div class="phone">7499365044</div>
+                    
+                         <div class="vip">VIP1</div>
+                    
+                </div>
+            </div>
+
+
+        </header>
+
+        <main>
+
+            <div class="nav-grid">
+             
+                <a href="recharge.html" class="nav-item"><svg t="1759824112328" class="icon" viewBox="0 0 1064 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="6812" width="200" height="200"><path d="M71.68 307.2C71.68 188.416 167.936 92.16 286.72 92.16h491.52c118.784 0 215.04 96.256 215.04 215.04v409.6c0 118.784-96.256 215.04-215.04 215.04H286.72a215.04 215.04 0 0 1-215.04-215.04v-409.6zM286.72 194.56A112.64 112.64 0 0 0 174.08 307.2v409.6A112.64 112.64 0 0 0 286.72 829.44h491.52a112.64 112.64 0 0 0 112.64-112.64v-409.6A112.64 112.64 0 0 0 778.24 194.56H286.72z" p-id="6813"></path><path d="M501.76 512a174.08 174.08 0 0 1 174.08-174.08H942.08v102.4h-266.24a71.68 71.68 0 1 0 0 143.36H942.08v102.4h-266.24a174.08 174.08 0 0 1-174.08-174.08z" p-id="6814"></path></svg>Recharge</a>
+               
+                <a href="withdow.html" class="nav-item"><svg t="1759824132058" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="8843" width="200" height="200"><path d="M853.333333 426.666667a85.333333 85.333333 0 0 1 85.333334 85.333333v256a85.333333 85.333333 0 0 1-85.333334 85.333333H384v-195.626666l55.168 55.125333a42.666667 42.666667 0 1 0 60.330667-60.330667l-128-128-3.498667-3.114666-0.341333-0.298667-0.938667-0.725333a44.16 44.16 0 0 0-7.338667-4.352l-2.218666-0.981334a40.533333 40.533333 0 0 0-9.472-2.56l-2.901334-0.341333L341.333333 512h-0.768l-1.536 0.042667-1.536 0.128-2.474666 0.298666a47.189333 47.189333 0 0 0-9.514667 2.56l-2.218667 0.981334-2.602666 1.28-1.578667 0.938666a43.946667 43.946667 0 0 0-3.157333 2.133334l-1.493334 1.194666-3.285333 2.944-128 128a42.666667 42.666667 0 0 0 0 60.330667l4.010667 3.541333a42.666667 42.666667 0 0 0 56.32-3.541333L298.666667 657.706667V853.333333H170.666667a85.333333 85.333333 0 0 1-85.333334-85.333333v-256a85.333333 85.333333 0 0 1 85.333334-85.333333h682.666666z m-42.666666 85.333333h-85.333334a42.666667 42.666667 0 0 0 0 85.333333h85.333334a42.666667 42.666667 0 0 0 0-85.333333zM149.333333 170.666667h725.333334A64 64 0 0 1 938.666667 234.666667v42.666666A64 64 0 0 1 874.666667 341.333333h-725.333334A64 64 0 0 1 85.333333 277.333333v-42.666666A64 64 0 0 1 149.333333 170.666667z" p-id="8844"></path></svg>Withdraw</a>
+                
+                <div class="nav-item" onclick="window.open('https://t.me/+hzOQfKumH3wwZDlk','_blank')"><svg t="1759824144168" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="10007" width="200" height="200"><path d="M738.8751591 953.16515795H148.53109306c-78.24915548 0-141.88583414-63.63667862-141.88583413-141.85950529V220.93525777c0-78.22282671 63.63667862-141.85950533 141.88583413-141.85950532h397.67000147c21.19467369 0 38.38737172 17.19269802 38.38737171 38.38737171s-17.19269802 38.38737172-38.38737171 38.38737171H148.53109306c-35.88613695 0-65.08476193 29.19862498-65.08476195 65.0847619v590.37039489c0 35.88613695 29.19862498 65.08476193 65.08476195 65.08476189h590.34406604c35.88613695 0 65.08476193-29.19862498 65.08476191-65.08476189V504.12769263c0-21.22100244 17.19269802-38.38737172 38.38737169-38.38737169s38.38737172 17.19269802 38.38737172 38.38737169v307.1516312c0.02632879 78.24915548-63.61034981 141.88583414-141.85950532 141.88583412z" p-id="10008"></path><path d="M368.56076748 782.15968523c-21.19467369 0-38.38737172-17.19269802-38.38737173-38.38737173v-49.55077743c0-238.30185277 193.85885998-432.16071271 432.13438396-432.16071275h209.78777623c21.19467369 0 38.38737172 17.19269802 38.38737169 38.38737171s-17.19269802 38.38737172-38.38737169 38.38737169h-209.78777623c-195.93883415 0-355.35964055 159.42080636-355.35964053 355.35964054v49.55077748c0 21.24733122-17.19269802 38.41370053-38.3873717 38.41370049z" p-id="10009"></path><path d="M979.44128756 334.59663196c-9.05710281 0-18.14053437-3.18578325-25.43360843-9.66266485l-207.78678839-184.30151024c-15.87625868-14.05957233-17.32434196-38.33471417-3.23844084-54.184644 14.05957233-15.84992988 38.33471417-17.32434196 54.18464401-3.23844085l207.7867884 184.30151025c15.87625868 14.05957233 17.32434196 38.33471417 3.23844084 54.184644-7.55636192 8.53052707-18.14053437 12.9011057-28.75103559 12.90110569z" p-id="10010"></path></svg>Channel</div>
+
+                <div class="nav-item" onclick="window.open('https://t.me/Zepto_customer','_blank')"><svg t="1759824155481" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="11260" width="200" height="200"><path d="M887.466667 580.266667h-136.533334a102.4 102.4 0 0 0-102.4 102.4v153.6a102.4 102.4 0 0 0 102.4 102.4h136.533334a68.266667 68.266667 0 0 0 68.266666-68.266667V648.533333a68.266667 68.266667 0 0 0-68.266666-68.266666z m-136.533334 68.266666h136.533334v221.866667h-136.533334a34.133333 34.133333 0 0 1-34.133333-34.133333v-153.6a34.133333 34.133333 0 0 1 34.133333-34.133334zM273.066667 580.266667H136.533333a68.266667 68.266667 0 0 0-68.266666 68.266666v221.866667a68.266667 68.266667 0 0 0 68.266666 68.266667h136.533334a102.4 102.4 0 0 0 102.4-102.4v-153.6a102.4 102.4 0 0 0-102.4-102.4z m-136.533334 68.266666h136.533334a34.133333 34.133333 0 0 1 34.133333 34.133334v153.6a34.133333 34.133333 0 0 1-34.133333 34.133333H136.533333V648.533333z" p-id="11261"></path><path d="M512 85.333333c241.698133 0 439.739733 195.6352 443.682133 436.4288L955.733333 529.066667v204.8a34.133333 34.133333 0 0 1-68.181333 2.56L887.466667 733.866667V529.066667c0-206.421333-169.045333-375.466667-375.466667-375.466667C307.643733 153.6 139.912533 319.266133 136.584533 522.888533L136.533333 529.066667v204.8a34.133333 34.133333 0 0 1-68.181333 2.56L68.266667 733.866667V529.066667C68.266667 284.928 267.861333 85.333333 512 85.333333z" p-id="11262"></path><path d="M682.666667 290.133333c6.8608 0 13.243733 2.013867 18.5856 5.495467l1.911466 1.348267c68.864 51.694933 106.8032 133.2736 108.680534 225.5872l0.068266 6.946133-68.266666 0.034133c-0.0512-72.362667-27.1872-134.638933-76.765867-174.318933l-4.7104-3.669333A34.133333 34.133333 0 0 1 682.666667 290.133333z" p-id="11263"></path></svg>Helpline</div>
+       
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" data-tab="daily">Daily income</div>
+                <div class="tab" data-tab="vip">VIP Plan</div>
+            </div>
+
+            <div class="container">
+          <div class="card">
+
+           <img src="img/download (5).jfif" alt="">
+
+            <h3>Product A</h3>
+
+            <div class="metrics">
+          <div class="metric"><div class="value">₹875</div><div class="title">Price</div></div>
+          <div class="metric"><div class="value">₹3650</div><div class="title">Daily</div></div>
+          <div class="metric"><div class="value">₹7300</div><div class="title">Total</div></div>
+          <div class="metric"><div class="value">2</div><div class="title">Days</div></div>
+        </div>
+
+        <button><a href="">Buy Now</a></button>
+
+      </div>
+
+         
+          <div class="card">
+
+           <img src="img/download (5).jfif" alt="">
+
+            <h3>Product B</h3>
+
+            <div class="metrics">
+          <div class="metric"><div class="value">₹875</div><div class="title">Price</div></div>
+          <div class="metric"><div class="value">₹3650</div><div class="title">Daily</div></div>
+          <div class="metric"><div class="value">₹7300</div><div class="title">Total</div></div>
+          <div class="metric"><div class="value">2</div><div class="title">Days</div></div>
+        </div>
+
+        <button><a href="">Buy Now</a></button>
+
+      </div>
+        
+
+         
+          <div class="card">
+
+           <img src="img/download (5).jfif" alt="">
+
+            <h3>Product C</h3>
+
+            <div class="metrics">
+          <div class="metric"><div class="value">₹875</div><div class="title">Price</div></div>
+          <div class="metric"><div class="value">₹3650</div><div class="title">Daily</div></div>
+          <div class="metric"><div class="value">₹7300</div><div class="title">Total</div></div>
+          <div class="metric"><div class="value">2</div><div class="title">Days</div></div>
+        </div>
+
+        <button><a href="">Buy Now</a></button>
+
+      </div>
+        
+         
+          <div class="card">
+
+           <img src="img/download (5).jfif" alt="">
+
+            <h3>Product D</h3>
+
+            <div class="metrics">
+          <div class="metric"><div class="value">₹875</div><div class="title">Price</div></div>
+          <div class="metric"><div class="value">₹3650</div><div class="title">Daily</div></div>
+          <div class="metric"><div class="value">₹7300</div><div class="title">Total</div></div>
+          <div class="metric"><div class="value">2</div><div class="title">Days</div></div>
+        </div>
+
+        <button><a href="">Buy Now (₹875)</a></button>
+
+       
+
+      </div>
+        
+        </div>
+          
+
+</main>
+            
+
+        
+    
+
+        <footer>
+
+         <div class="menubar">
+  <a onclick="navigate('/home/', false)" class="active"><img src="https://img.icons8.com/?size=100&amp;id=JvzawTJthRcR&amp;format=png&amp;color=5a277e"><span style="color: #5a277e;">Home</span></a>
+  <a onclick="navigate('invite.html')"><img src="https://img.icons8.com/?size=100&amp;id=JanHgvvWv0rK&amp;format=png&amp;color=00000055"><span>Invite</span></a>
+  <a onclick="navigate('team.html')"><img src="https://img.icons8.com/?size=100&amp;id=107655&amp;format=png&amp;color=00000055"><span>Team</span></a>
+  <a onclick="navigate('profile.html')"><img src="https://img.icons8.com/?size=100&amp;id=LiT5uX54lD4l&amp;format=png&amp;color=00000055"><span>Mine</span></a>
+</div>
+
+        </footer>
+        
+<script>
+/* BUTTON RIPPLE EFFECT */
+document.querySelectorAll("button").forEach(btn => {
+  btn.addEventListener("click", function (e) {
+    const ripple = document.createElement("span");
+    ripple.style.position = "absolute";
+    ripple.style.width = ripple.style.height = "120px";
+    ripple.style.background = "rgba(255,255,255,0.6)";
+    ripple.style.borderRadius = "50%";
+    ripple.style.left = e.offsetX - 60 + "px";
+    ripple.style.top = e.offsetY - 60 + "px";
+    ripple.style.animation = "ripple 0.6s linear";
+    this.appendChild(ripple);
+
+    setTimeout(() => ripple.remove(), 600);
+  });
+});
+
+/* TAB SMOOTH SWITCH */
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+  });
+});
+</script>
+
+<style>
+@keyframes ripple {
+  from {
+    transform: scale(0);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+</style>
+
+
+            
+
+    </body>
+</html>

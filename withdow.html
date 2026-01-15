@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Withdraw Funds</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #dc2626, #f97316);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .withdraw-container {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      width: 340px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    .withdraw-container h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .withdraw-container input,
+    .withdraw-container select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .withdraw-container input:focus,
+    .withdraw-container select:focus {
+      border-color: #dc2626;
+    }
+
+    .withdraw-container button {
+      width: 100%;
+      padding: 12px;
+      background: #dc2626;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .withdraw-container button:hover {
+      background: #b91c1c;
+    }
+
+    .note {
+      font-size: 13px;
+      color: #555;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="withdraw-container">
+  <h2>Withdraw Funds</h2>
+
+  <input type="number" id="amount" placeholder="Enter amount" />
+
+  <select id="method">
+    <option value="">Select withdrawal method</option>
+    <option value="bank">Bank Transfer</option>
+    <option value="upi">UPI</option>
+    <option value="paypal">PayPal</option>
+  </select>
+
+  <input type="text" id="account" placeholder="Account / UPI / PayPal ID" />
+
+  <button onclick="withdraw()">Withdraw</button>
+
+  <p class="note">Withdrawals may take 24–48 hours.</p>
+</div>
+
+<script>
+  function withdraw() {
+    const amount = document.getElementById("amount").value;
+    const method = document.getElementById("method").value;
+    const account = document.getElementById("account").value;
+
+    if (!amount || amount <= 0) {
+      alert("Enter a valid amount");
+      return;
+    }
+
+    if (!method) {
+      alert("Select a withdrawal method");
+      return;
+    }
+
+    if (!account) {
+      alert("Enter account details");
+      return;
+    }
+
+    fetch("/withdraw", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        amount: amount,
+        method: method,
+        account: account
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      alert(data.message || "Withdrawal request submitted");
+    })
+    .catch(err => {
+      console.error(err);
+      alert("Withdrawal failed");
+    });
+  }
+</script>
+
+</body>
+</html>

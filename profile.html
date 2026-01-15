@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff1f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #ec4899, #f472b6);
+      color: #fff;
+      padding: 25px 15px;
+      text-align: center;
+      border-bottom-left-radius: 25px;
+      border-bottom-right-radius: 25px;
+    }
+
+    .profile-pic {
+      width: 90px;
+      height: 90px;
+      background: #fff;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: #ec4899;
+      font-weight: bold;
+    }
+
+    .header h2 {
+      margin: 5px 0;
+      font-size: 20px;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* Container */
+    .container {
+      max-width: 450px;
+      margin: -20px auto 20px;
+      padding: 0 15px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(236,72,153,0.2);
+      margin-bottom: 15px;
+      overflow: hidden;
+    }
+
+    .card-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid #fbcfe8;
+      font-size: 15px;
+      color: #9d174d;
+    }
+
+    .card-item:last-child {
+      border-bottom: none;
+    }
+
+    .value {
+      font-weight: bold;
+      color: #ec4899;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #ec4899;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background: #db2777;
+    }
+
+    .logout {
+      background: #f43f5e;
+    }
+
+    .logout:hover {
+      background: #e11d48;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Profile Header -->
+<div class="header">
+  <div class="profile-pic">👤</div>
+  <h2 id="username">User Name</h2>
+  <p id="userid">User ID: 12345</p>
+</div>
+
+<div class="container">
+
+  <!-- Account Info -->
+  <div class="card">
+    <div class="card-item">
+      <span>Wallet Balance</span>
+      <span class="value">₹ <span id="balance">0</span></span>
+    </div>
+    <div class="card-item">
+      <span>Total Team</span>
+      <span class="value" id="teamCount">0</span>
+    </div>
+    <div class="card-item">
+      <span>Total Earnings</span>
+      <span class="value">₹ <span id="earnings">0</span></span>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="card">
+    <div class="card-item">Recharge</div>
+    <div class="card-item">Withdraw</div>
+    <div class="card-item">My Team</div>
+    <div class="card-item">Transaction History</div>
+    <div class="card-item">Change Password</div>
+  </div>
+
+  <!-- Logout -->
+  <button class="btn logout">Logout</button>
+
+</div>
+
+<script>
+  /* Example user data – replace with backend data */
+  const user = {
+    name: "Pink User",
+    id: "UID98765",
+    balance: 1250,
+    team: 56,
+    earnings: 3890
+  };
+
+  document.getElementById("username").innerText = user.name;
+  document.getElementById("userid").innerText = "User ID: " + user.id;
+  document.getElementById("balance").innerText = user.balance;
+  document.getElementById("teamCount").innerText = user.team;
+  document.getElementById("earnings").innerText = user.earnings;
+</script>
+
+</body>
+</html>

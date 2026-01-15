@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Recharge</title>
+</head>
+
+<style>
+    body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.recharge-container {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 320px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.recharge-container h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.recharge-container input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+}
+
+.recharge-container input:focus {
+  border-color: #4f46e5;
+}
+
+.recharge-container button {
+  width: 100%;
+  padding: 12px;
+  background: #4f46e5;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.recharge-container button:hover {
+  background: #4338ca;
+}
+
+</style>
+<body>
+
+<div class="recharge-container">
+  <h2>Recharge Wallet</h2>
+
+  <input type="number" id="amount" placeholder="Enter amount" />
+  <button onclick="recharge()">Recharge</button>
+</div>
+
+</body>
+
+</html>

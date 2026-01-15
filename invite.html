@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Invite & Earn</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #22c55e, #3b82f6);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .invite-box {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 14px;
+      width: 340px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .invite-box h2 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .invite-box p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .invite-box input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .invite-box button {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    .copy-btn {
+      background: #16a34a;
+    }
+
+    .copy-btn:hover {
+      background: #15803d;
+    }
+
+    .share-btn {
+      background: #2563eb;
+    }
+
+    .share-btn:hover {
+      background: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="invite-box">
+    <h2>Invite & Earn</h2>
+    <p>Invite friends and earn rewards</p>
+
+    <input type="text" id="inviteLink" readonly />
+
+    <button class="copy-btn" onclick="copyInvite()">Copy Invite Link</button>
+    <button class="share-btn" onclick="shareInvite()">Share Invite</button>
+  </div>
+
+  <script>
+    // Replace USER_ID with logged-in user ID
+    const userId = "USER12345";
+
+    // Generate referral link
+    const inviteLink = window.location.origin + "/signup?ref=" + userId;
+    document.getElementById("inviteLink").value = inviteLink;
+
+    function copyInvite() {
+      navigator.clipboard.writeText(inviteLink);
+      alert("Invite link copied!");
+    }
+
+    function shareInvite() {
+      if (navigator.share) {
+        navigator.share({
+          title: "Join & Earn",
+          text: "Join using my invite link and earn rewards!",
+          url: inviteLink
+        });
+      } else {
+        alert("Sharing not supported. Please copy the link.");
+      }
+    }
+  </script>
+
+</body>
+</html>
